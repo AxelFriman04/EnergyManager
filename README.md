@@ -16,10 +16,10 @@ The project will initially be developed using a simulated inverter before being 
 ## Project Structure
 
 ```text
-src/
-tests/
-docs/
 config/
+docs/
+src/
+  /models
 ```
 
 ## License
