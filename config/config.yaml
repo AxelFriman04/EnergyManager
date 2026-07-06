@@ -1,0 +1,52 @@
+#
+# Price in sek
+#
+battery:
+  capacity: 15.0
+  minSoc: 20 #State of charge
+  maxSoc: 100
+
+sellRules:
+  - minSoc: 80
+    minPrice: 0.5
+
+  - minSoc: 60
+    minPrice: 1.0
+
+  - minSoc: 40
+    minPrice: 1.8
+
+  - minSoc: 20
+    minPrice: 2.5
+
+weatherData:
+  api: https://api.open-meteo.com/v1/forecast
+
+solarRules:
+  - minSoc: 80
+    minDailyRadiation: 1000
+
+  - minSoc: 60
+    minDailyRadiation: 2500
+
+  - minSoc: 40
+    minDailyRadiation: 4000
+
+strategy:
+  sell:
+    usePrice: true
+    useBattery: true
+    useTime: false
+
+  buy:
+    usePrice: true
+    useSolar: true
+
+
+  #Olika nivåer? Över 80% laddning tillåtet att sälja för en billigare slant, under 80%? -> sälj ej billigt o.s.v.
+
+optimization:
+  interval: 60
+
+simulation:
+  enabled: true
